@@ -63,11 +63,6 @@ class MainActivityViewModel(val debtRepository: DebtRepository): ViewModel() {
         }
     }
 
-    fun isPaymentOverDue(dueTo: LocalDate): Boolean {
-        val now = LocalDate.now()
-        return now.isAfter(dueTo)
-    }
-
     fun updateShowSortDebtsDialog(show: Boolean) {
         _showSortDebtsDialog.value = show
     }
