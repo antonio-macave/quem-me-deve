@@ -44,7 +44,6 @@ fun ContextMenuButton(
             modifier = Modifier
                 .size(32.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.tertiaryContainer)
                 .clickable { onButtonClick() },
             contentAlignment = Alignment.Center
         ) {
