@@ -51,6 +51,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import mz.co.macave.quemmedeve.R
 import mz.co.macave.quemmedeve.model.DebtCardItem
 import mz.co.macave.quemmedeve.ui.activities.CreateDebtActivity
+import mz.co.macave.quemmedeve.ui.activities.ui.theme.OnSuccessContainerLight
+import mz.co.macave.quemmedeve.ui.activities.ui.theme.SuccessContainerLight
 import mz.co.macave.quemmedeve.util.DebtStatus
 import mz.co.macave.quemmedeve.util.SortOption
 import mz.co.macave.quemmedeve.util.formatLocalDate
@@ -65,11 +67,9 @@ fun DebtItem(viewModel: MainActivityViewModel, debt: DebtCardItem, onDebtClick: 
     val context = LocalContext.current
     val paidAmount = debt.paidAmount
     val debtAmount = debt.amount
-    val dueTo = debt.dueTo
     val progress = (paidAmount / debtAmount)
         .coerceIn(0.0, 1.0)
         .toFloat()
-    val paymentOverdue = viewModel.isPaymentOverDue(dueTo)
 
     var menuExpanded by remember { mutableStateOf(false) }
     var isDeleteConfirmationDialogOpen by remember { mutableStateOf(false) }
@@ -179,7 +179,7 @@ fun DebtStatus(debtStatus: Int) {
         )
         Spacer(Modifier.width(4.dp))
         Text(
-            text = debtStatusText,
+            text = "$quantity $debtStatusText",
             style = MaterialTheme.typography.bodySmall
         )
     }
