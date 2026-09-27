@@ -184,11 +184,22 @@ fun ActionButton(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        IconButton(
+        FilledIconButton(
+            modifier = Modifier.size(56.dp),
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.primary
+            ),
             onClick = { onClick() }
         ) {
-            Icon(icon, contentDescription = text)
+            Icon(
+
+                imageVector = icon,
+                contentDescription = text,
+                tint = if (icon == Icons.Default.Delete) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+            )
         }
+        Spacer(Modifier.height(4.dp))
         Text(
             text = text,
             maxLines = 1,
