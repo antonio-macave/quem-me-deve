@@ -291,3 +291,27 @@ fun TotalAndPaiAmount(
         }
     }
 }
+
+@Composable
+fun DebtsState(
+    pendingDebtsCount: Int,
+    paidDebtsCount: Int,
+    overdueDebts: Int
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = stringResource(R.string.debts_state),
+            style = MaterialTheme.typography.bodySmall
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            DebtStatus(DebtStatus.PENDING.code, pendingDebtsCount)
+            DebtStatus(DebtStatus.PAID.code, paidDebtsCount)
+            DebtStatus(DebtStatus.OVERDUE.code, overdueDebts)
+        }
+    }
+}
