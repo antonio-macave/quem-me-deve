@@ -11,6 +11,7 @@ import mz.co.macave.quemmedeve.data.repository.DebtRepository
 import mz.co.macave.quemmedeve.model.DebtCardItem
 import mz.co.macave.quemmedeve.util.DebtStatus
 import mz.co.macave.quemmedeve.util.SortOption
+import mz.co.macave.quemmedeve.util.getCustomersWithDebt
 import java.time.LocalDate
 
 class MainActivityViewModel(val debtRepository: DebtRepository): ViewModel() {
@@ -52,6 +53,10 @@ class MainActivityViewModel(val debtRepository: DebtRepository): ViewModel() {
                 else -> all
             }
         }
+    }
+
+    fun getCustomersWithDebtSituation(debtorWithDebts: List<DebtCardItem>): Int {
+        return getCustomersWithDebt(debtorWithDebts)
     }
 
     fun getDebtStatus(dueTo: LocalDate): Int {
