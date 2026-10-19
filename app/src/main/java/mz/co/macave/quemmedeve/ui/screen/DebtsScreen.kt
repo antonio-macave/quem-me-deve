@@ -196,6 +196,7 @@ fun PaymentProgressBar(progress: Float) {
             color = ProgressIndicatorDefaults.linearColor,
             trackColor = ProgressIndicatorDefaults.linearTrackColor,
             strokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
+            drawStopIndicator = {  }
         )
     }
 }
