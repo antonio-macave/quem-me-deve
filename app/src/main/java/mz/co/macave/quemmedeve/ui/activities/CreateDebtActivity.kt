@@ -78,15 +78,21 @@ class CreateDebtActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding)
                     ) {
 
-                        LaunchedEffect(debtId) {
+                        LaunchedEffect(debtId, debtorId) {
                             if (debtId != -1) {
                                 viewModel.updateDebtId(debtId)
+                            }
+                            if (debtorId != -1) {
+                                viewModel.updateDebtorId(debtorId)
                             }
                         }
 
                         LaunchedEffect(debtId) {
                             if (debtId != -1) {
                                 viewModel.loadDebt(debtId, debtorId)
+                            }
+                            if (debtorId != -1) {
+                                viewModel.loadDebtor(debtorId)
                             }
                         }
 
