@@ -23,6 +23,7 @@ class CreateDebtViewModel(
 
 
     private var debtId = -1
+    private var debtorId = -1
 
     private val _name = MutableStateFlow("")
     val name: StateFlow<String> get() = _name.asStateFlow()
@@ -71,6 +72,9 @@ class CreateDebtViewModel(
         }
     }
 
+    fun updateDebtorId(newValue: Int) {
+        debtorId = newValue
+    }
 
     fun updateDebtId(newValue: Int) {
         debtId = newValue
@@ -131,6 +135,13 @@ class CreateDebtViewModel(
             saveDebt(debt)
         } else {
             updateDebt(debt)
+        }
+    }
+
+    fun loadDebtor(debtorId: Int) {
+        viewModelScope.launch {
+            val debtor = debtorsRepository.findDebtorById(debtorId)
+            _selectedDebtor.value = debtor
         }
     }
 
