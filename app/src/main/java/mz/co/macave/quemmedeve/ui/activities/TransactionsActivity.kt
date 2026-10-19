@@ -23,6 +23,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -66,7 +68,15 @@ class TransactionsActivity : ComponentActivity() {
             WhoOwesMeTheme {
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
-                    topBar = { TransactionsTopAppBar(stringResource(R.string.title_activity_transactions), viewModel) { finish() } }
+                    topBar = {
+                        val isAddTransactionButtonVisible by remember { mutableStateOf(debtAmount > paidAmount) }
+                        TransactionsTopAppBar(
+                            title = stringResource(R.string.title_activity_transactions),
+                            isAddTransactionButtonVisible = isAddTransactionButtonVisible,
+                            viewModel = viewModel
+                        ) { finish() }
+
+                    }
                 ) { innerPadding ->
 
                     LaunchedEffect(debtId, debtorId)  {
@@ -90,7 +100,6 @@ class TransactionsActivity : ComponentActivity() {
 
                         }
                     }
-
                 }
             }
         }
@@ -99,7 +108,12 @@ class TransactionsActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun TransactionsTopAppBar(title: String?, viewModel: TransactionsActivityViewModel,onNavigationButtonClick: () -> Unit) {
+fun TransactionsTopAppBar(
+    title: String?,
+    viewModel: TransactionsActivityViewModel,
+    isAddTransactionButtonVisible: Boolean = true,
+    onNavigationButtonClick: () -> Unit
+) {
     val context = LocalContext.current
     TopAppBar(
         title = {
@@ -116,21 +130,23 @@ fun TransactionsTopAppBar(title: String?, viewModel: TransactionsActivityViewMod
             }
         },
         actions = {
-            IconButton(
-                onClick = {
-                    val intent = Intent(context, AddTransactionActivity::class.java).apply {
-                        putExtra("debtId", viewModel.debtId.value)
-                        putExtra("debtAmount", viewModel.debtAmount.value)
-                        putExtra("paidAmount", viewModel.paidAmount.value)
+            if (isAddTransactionButtonVisible) {
+                IconButton(
+                    onClick = {
+                        val intent = Intent(context, AddTransactionActivity::class.java).apply {
+                            putExtra("debtId", viewModel.debtId.value)
+                            putExtra("debtAmount", viewModel.debtAmount.value)
+                            putExtra("paidAmount", viewModel.paidAmount.value)
+                        }
+                        context.startActivity(intent)
                     }
-                    context.startActivity(intent)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = stringResource(R.string.title_activity_add_transaction),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
                 }
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(R.string.title_activity_add_transaction),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
-                )
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
