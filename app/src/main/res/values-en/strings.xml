@@ -64,10 +64,16 @@
     <string name="debtor_created">Client saved.</string>
     <string name="title_activity_add_transaction">Add Transaction</string>
 
+    <plurals name="to_receive_from_n_debtors">
+        <item quantity="zero">To receive • %d costumers</item>
+        <item quantity="one">To receive • %d costumer</item>
+        <item quantity="other">To receive • %d costumers</item>
+    </plurals>
+
     <plurals name="debts_count">
-        <item quantity="zero">No debt</item>
-        <item quantity="one">%d debt</item>
-        <item quantity="other">%d debts</item>
+        <item quantity="zero">No pending debt</item>
+        <item quantity="one">%d pending debt</item>
+        <item quantity="other">%d pending debts</item>
     </plurals>
 
     <plurals name="transactions_count">
@@ -75,5 +81,19 @@
         <item quantity="one">%d transaction</item>
         <item quantity="other">%d transactions</item>
     </plurals>
+    <string name="debts_state">Debts state</string>
+    <string name="next_due_date">Next due date</string>
+    <string name="new_debt">New debt</string>
+    <string name="amount_to_receive_from_debtors">%s to receive</string>
+    <string name="overdue">%s in overdue</string>
+    <string name="overview_title">Overview</string>
+    <string name="amount_due">Total outstanding</string>
+    <string name="pending_debts_count">Pending debts</string>
+    <string name="costumers_with_debt">Constumers with debts</string>
+    <string name="overdue_debts">Overdue debts</string>
+    <string name="due_today">Due today</string>
+    <string name="oldest_debt">Oldest debt</string>
+    <string name="last_payment">Last payment</string>
+    <string name="to_receive">To receive</string>
 
 </resources>

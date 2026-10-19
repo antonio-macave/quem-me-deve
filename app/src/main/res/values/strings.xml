@@ -34,6 +34,7 @@
     <string name="debt_status_paid">Paga</string>
     <string name="paid">Pago</string>
     <string name="edit">Editar</string>
+    <string name="debts">Dívidas</string>
     <string name="are_you_sure">Tem certeza?</string>
     <string name="total_debt">Total em dívida</string>
     <string name="delete">Eliminar</string>
@@ -63,12 +64,22 @@
     <string name="contact_number">Contacto</string>
     <string name="debtor_created">Cliente registado.</string>
     <string name="title_activity_add_transaction">Adicionar Transação</string>
+    <string name="debts_state">Estado das dívidas</string>
+    <string name="next_due_date">Próximo vencimento</string>
+    <string name="new_debt">Nova dívida</string>
+    <string name="amount_to_receive_from_debtors">%s por receber</string>
+    <string name="overdue">%s em atraso</string>
+    <string name="to_receive">Por receber</string>
 
+    <plurals name="to_receive_from_n_debtors">
+        <item quantity="one">Por receber • %d cliente</item>
+        <item quantity="other">Por receber • %d clientes</item>
+    </plurals>
 
     <plurals name="debts_count">
-        <item quantity="zero">Nenhuma dívida</item>
-        <item quantity="one">%d dívida</item>
-        <item quantity="other">%d dívidas</item>
+        <item quantity="zero">Nenhuma dívida pendente</item>
+        <item quantity="one">%d dívida pendente</item>
+        <item quantity="other">%d dívidas pendentes</item>
     </plurals>
 
     <plurals name="transactions_count">
@@ -76,5 +87,14 @@
         <item quantity="one">%d transação</item>
         <item quantity="other">%d transações</item>
     </plurals>
+    <string name="title_activity_debts">DebtsActivity</string>
+    <string name="overview_title">Visão geral</string>
+    <string name="amount_due">Total a receber</string>
+    <string name="pending_debts_count">Dívidas pendentes</string>
+    <string name="costumers_with_debt">Clientes com dívida</string>
+    <string name="overdue_debts">Dívidas vencidas</string>
+    <string name="due_today">Vencem hoje</string>
+    <string name="oldest_debt">Dívida mais antiga</string>
+    <string name="last_payment">Último pagamento</string>
 
 </resources>
