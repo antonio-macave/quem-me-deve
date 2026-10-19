@@ -8,12 +8,17 @@ import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 import mz.co.macave.quemmedeve.model.Debt
 import mz.co.macave.quemmedeve.model.DebtCardItem
+import mz.co.macave.quemmedeve.model.DebtorWithDebts
+import mz.co.macave.quemmedeve.model.DebtsWithDebtor
 
 @Dao
 interface DebtDao {
 
     @Query("SELECT * FROM debts")
     fun getAllDebts(): Flow<List<Debt>>
+
+    @Query("SELECT * FROM debts")
+    fun getDebtsWithDebtor(): Flow<List<DebtsWithDebtor>>
 
     @Query("""
         SELECT 
@@ -55,6 +60,11 @@ interface DebtDao {
         """)
     fun findDebtsWithDebtorNameByDebtorId(debtorId: IntArray): Flow<List<DebtCardItem>>
 
+    @Query("SELECT * FROM debtors")
+    suspend fun findAllDebtorsWithDebts(): List<DebtorWithDebts>
+
+    @Query("SELECT * FROM debts WHERE debtorId = :debtorId")
+    fun findDebtsWithDebtorByDebtorId(debtorId: IntArray): Flow<List<DebtsWithDebtor>>
 
      @Query("SELECT * FROM debts WHERE id = :debtId")
      suspend fun findDebtById(debtId: Int): Debt
