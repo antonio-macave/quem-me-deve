@@ -26,4 +26,6 @@ data class Debt (
     val paidAmount: Double,
     val dueTo: LocalDate,
     val debtorId: Int
-)
+) {
+    val remainingBalance get() = amount - paidAmount
+}
