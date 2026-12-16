@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import mz.co.macave.quemmedeve.data.dao.DebtDao
 import mz.co.macave.quemmedeve.model.Debt
 import mz.co.macave.quemmedeve.model.DebtCardItem
+import mz.co.macave.quemmedeve.model.DebtsWithDebtor
 
 class DebtRepository(private val debtDao: DebtDao) {
 
@@ -31,6 +32,13 @@ class DebtRepository(private val debtDao: DebtDao) {
         return debtDao.findDebtsWithDebtorName()
     }
 
+    fun findDebtsWithDebtor(): Flow<List<DebtsWithDebtor>> {
+        return debtDao.getDebtsWithDebtor();
+    }
+
+    fun findDebtWithDebtorByDebtorId(debtorId: IntArray): Flow<List<DebtsWithDebtor>> {
+        return debtDao.findDebtsWithDebtorByDebtorId(debtorId)
+    }
 
     suspend fun findDebtsByDebtorId(debtorId: IntArray): List<Debt> {
         return debtDao.loadAllDebtsById(debtorId)
