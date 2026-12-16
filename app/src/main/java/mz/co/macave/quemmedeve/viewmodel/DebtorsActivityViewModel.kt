@@ -56,4 +56,46 @@ class DebtorsActivityViewModel(val debtorsRepository: DebtorRepository) : ViewMo
             debtorsRepository.deleteDebtor(debtor)
         }
     }
+
+    fun getTotalDebts(debts: List<Debt>): Double {
+        return debts.sumOf { it.amount }
+    }
+
+    fun getNextDueDate(debts: List<Debt>): LocalDate? {
+        val today = LocalDate.now()
+        return debts
+            .map { it.dueTo }
+            .filter { !it.isBefore(today) }
+            .minOrNull()
+    }
+
+    fun getOverdueDebts(debts: List<Debt>): List<Debt> {
+        val today = LocalDate.now()
+        return debts.filter { it.dueTo.isBefore(today) }
+    }
+
+    fun getOverdueDebtsCount(debts: List<Debt>): Int {
+        val today = LocalDate.now()
+        return debts.filter { it.dueTo.isBefore(today) }.size
+    }
+
+    fun getPaidDebtsCount(debts: List<Debt>): Int {
+        return debts.filter { (it.amount - it.paidAmount) <= 0 }.size
+    }
+
+    fun getUnpaidDebtsCount(debts: List<Debt>): Int {
+        return debts.filter { it.paidAmount < it.amount }.size
+    }
+
+    fun getPendingDebtsCount(debts: List<Debt>): Int {
+        return debts.filter { (it.amount - it.paidAmount) > 0 }.size
+    }
+
+    fun getTotalPaidDebts(debts: List<Debt>): Double {
+        return debts.sumOf { it.paidAmount }
+    }
+
+    fun getDebtsCount(debts: List<Debt>): Int {
+        return debts.size
+    }
 }
