@@ -21,9 +21,6 @@ class DebtorsActivityViewModel(val debtorsRepository: DebtorRepository) : ViewMo
     private val _cardExpanded = MutableStateFlow<Int?>(null)
     val cardExpanded: StateFlow<Int?> get() = _cardExpanded.asStateFlow()
 
-    private val _showDebtorBottomSheet = MutableStateFlow(false)
-    val showDebtorBottomSheet: StateFlow<Boolean> get() = _showDebtorBottomSheet.asStateFlow()
-
     private val _selectedDebtorWithDebts = MutableStateFlow<DebtorWithDebts?>(null)
     val selectedDebtorWithDebts: StateFlow<DebtorWithDebts?> get() = _selectedDebtorWithDebts.asStateFlow()
 
@@ -40,10 +37,6 @@ class DebtorsActivityViewModel(val debtorsRepository: DebtorRepository) : ViewMo
 
     val debtorsWithDebts = debtorsRepository.getAllDebtorsWithDebts().onEach {
         _isLoading.value = false
-    }
-
-    fun updateShowDebtorBottomSheet(newValue: Boolean) {
-        _showDebtorBottomSheet.value = newValue
     }
 
     fun updateSelectedDebtorWithDebts(debtorWithDebts: DebtorWithDebts) {
